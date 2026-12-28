@@ -8,7 +8,7 @@ A documented SQL script that turns a messy membership table into a clean, analys
 
 ## 💼 Business Value
 
-Dirty member data quietly breaks reporting. Misspelled categories split one group into two, impossible ages skew averages, dates stored as text can't be filtered by period, and invalid phone numbers fail outreach. This project shows a repeatable way to find and fix those problems before anyone builds a report on them.
+Dirty data quietly breaks reporting. Misspelled categories split one group into two, impossible ages skew averages, dates stored as text can't be filtered by period, and invalid phone numbers fail outreach. This project shows a repeatable way to find and fix those problems before anyone builds a report on them.
 
 - **Original data stays safe.** All changes run on a staging copy (`stg_members_info`), so the source table is never modified.
 - **Reliable grouping and filtering.** Consistent names, categories and real `DATE` values make counts and time-based analysis trustworthy.
@@ -128,7 +128,6 @@ data-cleaning-sql/
 
 ## 🔭 Potential Enhancements
 
-- **Remove duplicates.** The script identifies them but does not delete any.
 - **Keep valid name characters.** The current pattern also strips hyphens, apostrophes and accents (e.g. `O'Brien` becomes `obrien`).
 - **Handle ages under 18.** The range check covers them, but only ages above 100 are corrected.
 - **Log row counts before and after each step** to create an audit trail.
